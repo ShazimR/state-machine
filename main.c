@@ -140,5 +140,29 @@ int main(void) {
     sleep(1);
     state_machine_step(&machine, EV_READY);
 
+    sleep(1);
+    motor.target = -900.0;
+    state_machine_step(&machine, EV_START);
+
+    for (int i = 0; i < 5; ++i) {
+        sleep(1);
+        motor.target += 100.0;
+        state_machine_step(&machine, EV_TICK);
+    }
+
+    sleep(1);
+    state_machine_step(&machine, EV_FAULT);
+
+    for (int i = 0; i < 5; ++i) {
+        sleep(1);
+        state_machine_step(&machine, EV_TICK);
+    }
+
+    sleep(1);
+    state_machine_step(&machine, EV_RESET);
+
+    sleep(1);
+    state_machine_step(&machine, EV_READY);
+
     return 0;
 }
